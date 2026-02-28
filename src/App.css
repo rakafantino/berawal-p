@@ -1,0 +1,91 @@
+/* App-specific styles */
+
+/* Ensure smooth scrolling behavior */
+html {
+  scroll-behavior: auto;
+}
+
+/* Pin spacer styling */
+.pin-spacer {
+  background-color: #0B0B0D !important;
+}
+
+/* Ensure sections stack properly */
+.section-pinned {
+  will-change: transform;
+}
+
+/* Image loading optimization */
+img {
+  will-change: transform;
+  backface-visibility: hidden;
+}
+
+/* Button hover enhancement */
+.btn-sharp {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-sharp::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: left 0.5s;
+}
+
+.btn-sharp:hover::before {
+  left: 100%;
+}
+
+/* Bento card hover effect */
+.bento-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  transition: border-color 0.3s;
+}
+
+.bento-card:hover::after {
+  border-color: rgba(244, 241, 236, 0.22);
+}
+
+/* Mobile menu animation */
+.menu-overlay {
+  will-change: transform;
+}
+
+/* Text selection enhancement */
+::selection {
+  background: rgba(184, 44, 44, 0.4);
+  color: #F4F1EC;
+}
+
+/* Focus states for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 1px solid #B82C2C;
+  outline-offset: 2px;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  .grain-overlay {
+    display: none;
+  }
+}
